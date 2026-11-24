@@ -1,5 +1,5 @@
 <ion-app>
-  <!--Drawer Menu-->
+  <!--Drawer Menu, contentId bridge the outlet to main content-->
   <ion-menu auto-hide="true" contentId="main-content">
     <ion-header>
       <ion-toolbar>
@@ -9,40 +9,48 @@
     <ion-content class="ion-padding">
       <ion-list>
         <!--Profil-->
-        <!-- menuToggle (bukan menuClose — sintaks Ionic v3 yang sudah tidak
-             berfungsi): menutup side menu otomatis setelah opsi ditekan -->
-        <ion-item routerLink="/profil" menuToggle>
+        <ion-menu-toggle>
+        <ion-item routerLink="/profil">
           <ion-icon name="person" slot="start"></ion-icon>
           <ion-label>Profil</ion-label>
         </ion-item>
+        </ion-menu-toggle>
 
         <!--Pengaturan-->
         <!--Dropdown-->
         <ion-accordion-group>
           <ion-accordion value="pengaturan">
+
             <ion-item slot="header">
               <ion-icon name="settings" slot="start"></ion-icon>
               <ion-label>Pengaturan</ion-label>
             </ion-item>
-            
+
             <div class="ion-padding" slot="content">
               <ion-item>
                 <ion-icon name="moon" slot="start"></ion-icon>
                 <ion-label>Dark Mode</ion-label>
-                <ion-toggle [checked]="isDark" (ionChange)="toggleTheme($event)" slot="end"></ion-toggle>
+                <ion-toggle
+                  [checked]="isDark"
+                  (ionChange)="toggleTheme($event)"
+                  slot="end">
+                </ion-toggle>
               </ion-item>
             </div>
+
           </ion-accordion>
         </ion-accordion-group>
 
         <!--Tentang-->
-        <ion-item routerLink="/tentang" menuToggle>
-          <ion-icon name="information-circle" slot="start"></ion-icon>
-          <ion-label>Tentang</ion-label>
-        </ion-item>
+        <ion-menu-toggle>
+          <ion-item routerLink="/tentang">
+            <ion-icon name="information-circle" slot="start"></ion-icon>
+            <ion-label>Tentang</ion-label>
+          </ion-item>
+        </ion-menu-toggle>
 
         <!--Logout-->
-        <ion-item routerLink="/logout" menuToggle>
+        <ion-item routerLink="/logout" menuClose>
           <ion-icon name="power" slot="start"></ion-icon>
           <ion-label>Logout</ion-label>
         </ion-item>
@@ -51,40 +59,37 @@
     </ion-content>
   </ion-menu>
 
+  <!-- where routing's displayed-->
   <ion-router-outlet id="main-content"></ion-router-outlet>
 
-  <!--Bottom Tab Menu-->
-  <!-- routerLink (materi Week 2 Routing & Navigation): memastikan pindah tab
-       lewat Angular Router sehingga lifecycle (ionViewWillEnter) + change
-       detection halaman tujuan selalu jalan. Atribut tab dipertahankan
-       untuk status aktif visual. -->
+    <!--Bottom Tab Menu-->
   <ion-tabs>
     <!--Set Bottom Tab Bar Container-->
     <ion-tab-bar slot="bottom">
-      <!--Tab Home-->
+      <!--Tab Menu 1-->
       <ion-tab-button tab="home" routerLink="/home">
         <ion-icon name="home"></ion-icon>
         <ion-label>Home</ion-label>
       </ion-tab-button>
 
-      <!--Tab Produk-->
+      <!--Tab Menu 2-->
       <ion-tab-button tab="produk" routerLink="/produk">
         <ion-icon name="cube"></ion-icon>
         <ion-label>Produk</ion-label>
       </ion-tab-button>
 
-      <!--Tab Transaksi-->
+      <!--Tab Menu 3-->
       <ion-tab-button tab="transaksi" routerLink="/transaksi">
         <ion-icon name="receipt"></ion-icon>
         <ion-label>Transaksi</ion-label>
       </ion-tab-button>
 
-      <!--Tab Keranjang-->
+      <!--Tab Menu 4-->
       <ion-tab-button tab="keranjang" routerLink="/keranjang">
         <ion-icon name="cart"></ion-icon>
         <ion-label>Keranjang</ion-label>
       </ion-tab-button>
-    </ion-tab-bar>
+    </ion-tab-bar>    
   </ion-tabs>
 
 </ion-app>

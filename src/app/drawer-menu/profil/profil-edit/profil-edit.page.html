@@ -23,7 +23,8 @@
     <!-- Foto Profil -->
   <div class="user-profile">
     <ion-avatar class="photo">
-      <img src="{{new_url}} || 'assets/icon/user-default.png'" alt="Avatar">
+      <img #profilePhoto [src]="new_url || 'assets/icon/user-default.png'"
+        (error)="profilePhoto.src.endsWith('/assets/icon/user-default.png') || (profilePhoto.src = 'assets/icon/user-default.png')" alt="Avatar">
     </ion-avatar>
 
     <ion-button fill="clear" size="small" (click)="changePhotoUrl()">
