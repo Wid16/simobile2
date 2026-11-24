@@ -44,7 +44,8 @@ export class ProdukPage implements OnInit {
   }
 
   fadeGrid() {
-    const gridElement = document.querySelector('#unfurl') as HTMLElement;
+    const gridElement = document.querySelector('app-produk:not(.ion-page-hidden) #unfurl');
+    if (!gridElement) return;
     const animation = this.animationController
     .create()
     .addElement(gridElement)

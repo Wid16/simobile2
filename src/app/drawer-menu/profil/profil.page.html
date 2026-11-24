@@ -21,7 +21,8 @@
   <!--profil user-->
   <div class="user-profile">
     <ion-avatar class="photo">
-      <img src="{{profiles[0].url}}" alt="Avatar">
+      <img #profilePhoto [src]="profiles[0].url || 'assets/icon/user-default.png'"
+        (error)="profilePhoto.src.endsWith('/assets/icon/user-default.png') || (profilePhoto.src = 'assets/icon/user-default.png')" alt="Avatar">
     </ion-avatar>
 
     <h1>{{profiles[0].userName}}</h1>

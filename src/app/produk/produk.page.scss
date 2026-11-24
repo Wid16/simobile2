@@ -11,9 +11,18 @@
 
 .product-image {
     width: 100%;
-    height: 300px;
+    aspect-ratio: 1;
     background-color: var(--ion-color-light);
     object-fit: contain;
+}
+
+#unfurl ion-card-title {
+    line-height: 1.25;
+    height: 2.5em;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
 }
 
 // Area navigasi ke detail (pengganti atribut button+routerLink di ion-card,

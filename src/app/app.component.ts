@@ -9,11 +9,11 @@ import { Component } from '@angular/core';
 export class AppComponent {
   isDark: boolean = false;
   constructor() {
-    this.isDark = document.body.classList.contains('dark');
+    this.isDark = document.documentElement.classList.contains('ion-palette-dark');
   }
   toggleTheme(event: any) {
     const isChecked = event.detail.checked;
-    document.body.classList.toggle('dark', isChecked);
+    document.documentElement.classList.toggle('ion-palette-dark', isChecked);
     this.isDark = isChecked;
   }
 }

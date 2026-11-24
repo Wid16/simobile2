@@ -1,3 +1,19 @@
+.about-header,
+ion-card,
+ion-list[inset] {
+  width: calc(100% - 32px);
+  max-width: 680px;
+  margin-inline: auto;
+}
+
+.about-header ion-badge {
+  margin-top: 12px;
+}
+
+ion-card-content p + p {
+  margin-top: 12px;
+}
+
 .about-footer {
   text-align: center;
   padding: 24px 16px;

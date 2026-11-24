@@ -83,7 +83,8 @@
 }
 
 // dark mode
-body.dark {
+:root.ion-palette-dark {
+    color-scheme: dark;
     // dark primary: hijau toko
     --ion-color-primary: #66bb6a;
     --ion-color-primary-rgb: 102, 187, 106;
@@ -125,12 +126,12 @@ body.dark {
     --ion-color-warning-tint: #ffd860;
 
     // dark danger
-    --ion-color-danger: #e0495a;
-    --ion-color-danger-rgb: 224, 73, 90;
+    --ion-color-danger: #f17882;
+    --ion-color-danger-rgb: 241, 120, 130;
     --ion-color-danger-contrast: #000000;
     --ion-color-danger-contrast-rgb: 0, 0, 0;
-    --ion-color-danger-shade: #c5404f;
-    --ion-color-danger-tint: #e35b6a;
+    --ion-color-danger-shade: #d46a72;
+    --ion-color-danger-tint: #f2868f;
 
     // dark light
     --ion-color-light: #2a2622;
@@ -141,12 +142,12 @@ body.dark {
     --ion-color-light-tint: #3f3b37;
 
     // dark medium
-    --ion-color-medium: #a39b90;
-    --ion-color-medium-rgb: 163, 155, 144;
+    --ion-color-medium: #bcb1a4;
+    --ion-color-medium-rgb: 188, 177, 164;
     --ion-color-medium-contrast: #000000;
     --ion-color-medium-contrast-rgb: 0, 0, 0;
-    --ion-color-medium-shade: #8f887f;
-    --ion-color-medium-tint: #aba49a;
+    --ion-color-medium-shade: #a59c90;
+    --ion-color-medium-tint: #c3b9ad;
 
     // dark dark
     --ion-color-dark: #f0ede8;
@@ -157,12 +158,16 @@ body.dark {
     --ion-color-dark-tint: #f1efea;
 
     // dark background n text
-    --ion-background-color: #121212;
-    --ion-background-color-rgb: 18, 18, 18;
-    --ion-text-color: #ffffff;
-    --ion-text-color-rgb: 255, 255, 255;
+    --ion-background-color: #171512;
+    --ion-background-color-rgb: 23, 21, 18;
+    --ion-text-color: #efebe5;
+    --ion-text-color-rgb: 239, 235, 229;
 
-    --ion-item-background: #1e1e1e;
-    --ion-toolbar-background: #1e1e1e;
-    --ion-card-background: #1e1e1e;
+    --ion-item-background: #27231f;
+    --ion-card-background: var(--ion-item-background);
+    --ion-card-color: var(--ion-color-medium);
+    --ion-toolbar-background: #211e1a;
+    --ion-tab-bar-background: var(--ion-toolbar-background);
+    --ion-tab-bar-color: var(--ion-color-medium);
+    --ion-border-color: #474037;
 }
