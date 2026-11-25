@@ -42,33 +42,50 @@
             <ion-label slot="end">{{ product.net }}</ion-label>
           </ion-item>
 
+          <p role="status">
+            {{ getCartQuantity(product) > 0 ? getCartQuantity(product) + ' barang di keranjang' : 'Belum masuk keranjang' }}
+          </p>
+
           <div class="row-flex">
             <ion-badge [color]="product.stock === 0 ? 'danger' : product.stock < 10 ? 'warning' : 'medium'">
               Stok: {{ getStock(product) }}
             </ion-badge>
-            <ion-button *ngIf="!isInCart(product)" (click)="addToCart(product)" [disabled]="getStock(product) === 0"
-              color="tertiary"><ion-icon name="cart"></ion-icon></ion-button>
-            <div class="num-up-down" *ngIf="isInCart(product)">
-              <span *ngIf="getQuantity(product) > 0">{{ formatPrice(getSubtotal(product)) }}</span>
-              <ion-button *ngIf="getQuantity(product) > 10" fill="clear" size="large"
-                (click)="updateQuantity(product, -10)">
+            <ion-button *ngIf="quantityToAdd === 0" (click)="updateQuantity(product, 1)"
+              [disabled]="getAvailableQuantity(product) <= 0" color="tertiary">
+              <ion-icon slot="start" name="cart" aria-hidden="true"></ion-icon>
+              Tambah ke Keranjang
+            </ion-button>
+          </div>
+
+          <div *ngIf="quantityToAdd > 0">
+            <p>Subtotal pilihan: {{ formatPrice(quantityToAdd * product.sellPrice) }}</p>
+            <div class="num-up-down" role="group" aria-label="Jumlah yang akan ditambahkan">
+              <ion-button *ngIf="quantityToAdd > 10" fill="clear" size="large"
+                (click)="updateQuantity(product, -10)" aria-label="Kurangi 10 barang">
                 <ion-icon name="remove-circle-outline"></ion-icon><span class="ten-text">10</span>
               </ion-button>
-              <ion-button fill="clear" size="large" (click)="updateQuantity(product, -1)">
+              <ion-button fill="clear" size="large" (click)="updateQuantity(product, -1)"
+                [disabled]="quantityToAdd <= 1" aria-label="Kurangi 1 barang">
                 <ion-icon name="remove-circle-outline"></ion-icon>
               </ion-button>
-              <span>{{ getQuantity(product) }}</span>
-              <ion-button fill="clear" size="large" (click)="updateQuantity(product, 1)">
+              <span>{{ quantityToAdd }}</span>
+              <ion-button fill="clear" size="large" (click)="updateQuantity(product, 1)"
+                [disabled]="quantityToAdd >= getAvailableQuantity(product)" aria-label="Tambah 1 barang">
                 <ion-icon name="add-circle-outline"></ion-icon>
               </ion-button>
-              <ion-button fill="clear" size="large" (click)="updateQuantity(product, 10)">
+              <ion-button fill="clear" size="large" (click)="updateQuantity(product, 10)"
+                [disabled]="quantityToAdd >= getAvailableQuantity(product)" aria-label="Tambah hingga 10 barang">
                 <ion-icon name="add-circle-outline"></ion-icon><span class="ten-text">10</span>
               </ion-button>
-              <ion-button *ngIf="getQuantity(product) > 0" fill="clear" color="danger" class="btn-delete-item"
-                (click)="removeItem(product.id)">
+              <ion-button fill="clear" color="danger" class="btn-delete-item"
+                (click)="quantityToAdd = 0" aria-label="Hapus pilihan">
                 <ion-icon name="trash-outline" slot="icon-only"></ion-icon>
               </ion-button>
             </div>
+            <ion-button expand="block" color="tertiary" (click)="addToCart(product)">
+              <ion-icon slot="start" name="cart" aria-hidden="true"></ion-icon>
+              Masukkan ke Keranjang
+            </ion-button>
           </div>
 
           <hr>

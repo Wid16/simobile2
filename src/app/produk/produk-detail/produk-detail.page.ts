@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
+import { ToastController } from '@ionic/angular';
 import { Produk } from '../../services/produk';
 import { Keranjang } from '../../services/keranjang';
 
@@ -17,12 +18,19 @@ export class ProdukDetailPage implements OnInit {
   defaultImage: string = "";
 
   stockToAdd: number = 0;
+  quantityToAdd = 0;
 
-  constructor(private route: ActivatedRoute, private produk: Produk, private keranjang: Keranjang) { }
+  constructor(
+    private route: ActivatedRoute,
+    private produk: Produk,
+    private keranjang: Keranjang,
+    private toastController: ToastController
+  ) { }
 
   ngOnInit() {
     this.route.params.subscribe(params => {
       this.id = params['id'];
+      this.quantityToAdd = 0;
 
       if (this.id !== undefined && this.id !== '') this.product = this.produk.searchProductByID(this.id);
     });
@@ -42,30 +50,40 @@ export class ProdukDetailPage implements OnInit {
     return 'Rp. ' + (price ? price.toLocaleString('id-ID') : '0');
   }
 
-  isInCart(product: any) {
-    if (this.getQuantity(product) < 1) return false;
-    else return true;
-  }
-
-  getQuantity(product: any): number {
+  getCartQuantity(product: any): number {
     const index = this.keranjang.cartItems.findIndex(i => i.product.id === product.id);
     return this.keranjang.cartItems[index]?.qty || 0;
   }
 
-  getSubtotal(product: any): number {
-    return this.getQuantity(product) * product.sellPrice;
+  getAvailableQuantity(product: any): number {
+    return this.getStock(product) - this.getCartQuantity(product);
   }
 
-  addToCart(product: any) {
-    this.keranjang.addToCart(product);
+  updateQuantity(product: any, amount: number) {
+    const newQuantity = this.quantityToAdd + amount;
+    const availableQuantity = this.getAvailableQuantity(product);
+
+    if (newQuantity >= 1 && availableQuantity >= 1) {
+      this.quantityToAdd = Math.min(newQuantity, availableQuantity);
+    }
   }
 
-  updateQuantity(product: any, amount: number = 1) {
-    this.keranjang.updateQuantity(product.id, amount);
-  }
+  async addToCart(product: any) {
+    const quantity = this.quantityToAdd;
+    if (quantity < 1) return;
 
-  removeItem(id: string) {
-    this.keranjang.removeFromCart(id);
+    const result = this.keranjang.addToCart(product, quantity);
+    if (result.success) this.quantityToAdd = 0;
+
+    const toast = await this.toastController.create({
+      message: result.success
+        ? `${quantity} barang berhasil ditambahkan ke keranjang.`
+        : result.message || 'Gagal menambahkan produk.',
+      color: result.success ? 'success' : 'warning',
+      duration: 1800,
+      position: 'bottom'
+    });
+    await toast.present();
   }
 
   getStock(product: any): number {

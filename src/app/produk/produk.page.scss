@@ -28,7 +28,10 @@
 // Area navigasi ke detail (pengganti atribut button+routerLink di ion-card,
 // agar tombol cart di bawahnya tidak konflik).
 .card-nav {
+    display: block;
     cursor: pointer;
+    color: inherit;
+    text-decoration: none;
 }
 
 .ten-text {

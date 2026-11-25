@@ -37,18 +37,46 @@
     <ion-row *ngFor="let products2 of chunkArray(products, 2)">
       <ion-col size="6" *ngFor="let product of products2">
               
-        <ion-card button [routerLink]="['/produk/produk-detail', product.id]">
+        <ion-card>
+          <a class="card-nav" [routerLink]="['/produk/produk-detail', product.id]">
+            <ion-img class="product-image" [src]="product.url == '' ? defaultImage : product.url" alt=""></ion-img>
 
-          <ion-img class="product-image" [src]="product.url == '' ? defaultImage : product.url"></ion-img>
-
-          <ion-card-header>
-            <ion-card-title>{{ product.name }}</ion-card-title>
-          </ion-card-header>
+            <ion-card-header>
+              <ion-card-title>{{ product.name }}</ion-card-title>
+            </ion-card-header>
+          </a>
           <ion-card-content>
             <p class="product-price">Rp. {{product.sellPrice | number }}</p>
-            <ion-badge [color]="product.stock === 0 ? 'danger' : 'medium'">
-              Stok: {{ product.stock }}
-            </ion-badge>
+            <div class="row-flex">
+              <ion-badge [color]="product.stock === 0 ? 'danger' : 'medium'">
+                Stok: {{ product.stock }}
+              </ion-badge>
+              <ion-button size="small" color="tertiary" (click)="selectProduct(product)"
+                [disabled]="getAvailableQuantity(product) < 1"
+                [attr.aria-label]="'Pilih jumlah ' + product.name">
+                <ion-icon name="cart" slot="icon-only" aria-hidden="true"></ion-icon>
+              </ion-button>
+            </div>
+            <div class="num-up-down ion-wrap" *ngIf="selectedProductId === product.id">
+              <ion-button fill="clear" size="small" (click)="changeSelectedQuantity(product, -1)"
+                [disabled]="selectedQuantity === 1" aria-label="Kurangi jumlah">
+                <ion-icon name="remove-circle-outline" slot="icon-only" aria-hidden="true"></ion-icon>
+              </ion-button>
+              <span>{{ selectedQuantity }}</span>
+              <ion-button fill="clear" size="small" (click)="changeSelectedQuantity(product, 1)"
+                [disabled]="selectedQuantity >= getAvailableQuantity(product)" aria-label="Tambah jumlah">
+                <ion-icon name="add-circle-outline" slot="icon-only" aria-hidden="true"></ion-icon>
+              </ion-button>
+              <ion-button fill="clear" size="small" color="danger" (click)="cancelSelection()"
+                aria-label="Batalkan pilihan">
+                <ion-icon name="trash-outline" slot="icon-only" aria-hidden="true"></ion-icon>
+              </ion-button>
+              <ion-button size="small" color="tertiary" (click)="addToCart(product)"
+                [disabled]="selectedQuantity > getAvailableQuantity(product)">
+                Tambahkan
+              </ion-button>
+            </div>
+            <p *ngIf="getQuantity(product) > 0">{{ getQuantity(product) }} di keranjang</p>
           </ion-card-content>
         </ion-card>
 

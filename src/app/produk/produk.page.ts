@@ -20,6 +20,8 @@ export class ProdukPage implements OnInit {
   searchFocus: boolean = false;
 
   gridColumn: number = 3;
+  selectedProductId = "";
+  selectedQuantity = 1;
 
   constructor(
     private produk: Produk,
@@ -104,8 +106,32 @@ export class ProdukPage implements OnInit {
     return this.getQuantity(product) * product.sellPrice;
   }
 
+  selectProduct(product: any) {
+    if (this.selectedProductId === product.id) return;
+    if (this.getAvailableQuantity(product) < 1) return;
+    this.selectedProductId = product.id;
+    this.selectedQuantity = 1;
+  }
+
   addToCart(product: any) {
-    this.keranjang.addToCart(product);
+    if (this.selectedProductId !== product.id) return;
+    const result = this.keranjang.addToCart(product, this.selectedQuantity);
+    if (result.success) this.cancelSelection();
+  }
+
+  getAvailableQuantity(product: any): number {
+    return this.keranjang.getProductStock(product) - this.getQuantity(product);
+  }
+
+  changeSelectedQuantity(product: any, amount: number) {
+    const quantity = this.selectedQuantity + amount;
+    if (quantity < 1) return;
+    if (amount > 0 && quantity > this.getAvailableQuantity(product)) return;
+    this.selectedQuantity = quantity;
+  }
+
+  cancelSelection() {
+    this.selectedProductId = "";
   }
 
   updateQuantity(product: any, amount: number = 1) {
