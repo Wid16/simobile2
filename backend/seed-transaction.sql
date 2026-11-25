@@ -1,0 +1,103 @@
+-- SIMOBILE UAS | hybrid_160424205
+
+START TRANSACTION;
+
+-- Produk: ID SQL integer; API akan memetakan 1 menjadi P001.
+INSERT INTO products (id, name, url, net, description, category, brand, stock, buyPrice, sellPrice) VALUES
+(1, 'Beras Premium Sak', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSckxmRUzzTdJPd4zU0d2W3Y_GoQac1PM2cLIrf9G_FKy_rC_xAdlYyht6G&s=10', '5000gr', '', 'C001', 'Merdeka', 15, 74500, 83900),
+(2, 'Gula Pasir', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSztqJDXQ6VzkjKIPpkcwpa-mJlRVB-nfDKKM-y1PTj715IaQ7USj0B79ys&s=10', '500gr', '', 'C001', '1945', 5, 8500, 15000),
+(3, 'Telur Ayam Omega Pack', 'https://akcdn.detik.net.id/visual/2024/12/31/ketahui-perbedaan-telur-biasa-dan-telur-omega-untuk-mpasi-anak_169.jpeg?w=700&q=90', '10 butir', '', 'C001', '178', 20, 28000, 33600),
+(4, 'Bumbu Siap Pakai Nasi Goreng', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRpkVSqAdYxEq1PF6aC92cBDB-RppeEwuh8-ss9sOVRvLZnF6kghBpfN-0&s=10', '45gr', 'Lezat Bumbu Siap Pakai Nasi Goreng adalah bumbu instan yang dibuat berdasarkan resep asli nasi goreng Indonesia, rasa masakan rumah favorit keluarga.
+
+Lezat Bumbu Siap Pakai Nasi Goreng dibuat tanpa pengawet dan pewarna buatan, juga diracik dari rempah pilihan Indonesia. Satu bungkus cukup untuk 2 porsi nasi goreng.', 'C002', 'Lezat', 0, 2300, 4500),
+(5, 'Sosis Single Original', 'https://media.suara.com/pictures/653x366/2021/03/25/18530-ilustrasi-sosis.webp', '65gr', '', 'C003', 'Salsus', 30, 7500, 8800),
+(6, 'Ice Cream Vanilla Cup', 'https://saltandbaker.com/wp-content/uploads/2019/10/Homemade-Vanilla-Ice-cream-6.jpg', '700ml', '', 'C003', 'Eskim', 5, 23500, 35000),
+(7, 'Air Mineral Botol', 'https://images.alodokter.com/dk0z4ums3/image/upload/v1770794737/attached_image/air-mineral-yang-baik-untuk-kesehatan.jpg', '1500ml', '', 'C004', 'Desa', 100, 5100, 9900),
+(8, 'Teh Lemon Madu Botol', 'https://img.magnific.com/premium-photo/two-cups-tea-with-lemon-sliced-lemon-bowl-honey-wooden-table-vitamin-warming-drink-vertical-view_107288-4669.jpg?semt=ais_hybrid&w=740&q=80', '350ml', '', 'C004', 'The', 20, 2700, 3500),
+(9, 'Pembersih Lantai Lemon Pouch', 'https://d1vbn70lmn1nqe.cloudfront.net/prod/wp-content/uploads/2025/08/06124055/pembersih-lantai.jpg', '800ml', '', 'C005', 'Spotless', 15, 10900, 13100),
+(10, 'Amplop Putih Kecil', 'https://image.made-in-china.com/202f0j00BRnUIPCKZoqz/Cheap-White-Plain-Post-Envelope.webp', '20 lembar', '', 'C006', 'Garuda', 10, 2500, 4500),
+(11, 'Mi Kuah Rasa Kaldu Ayam Pedas', 'https://akcdn.detik.net.id/visual/2021/01/28/ilustrasi-mie-instan_169.jpeg?w=1200', '75gr', '', 'C007', 'Mindo', 90, 2800, 3200);
+
+-- Riwayat: DATETIME WIB, total sesuai seting UTS.
+INSERT INTO transactions (id, date, total) VALUES
+(1001, '2026-10-01 08:15:00', 33800),
+(1002, '2026-10-01 10:30:00', 113900),
+(1003, '2026-10-01 13:20:00', 92800),
+(1004, '2026-10-02 09:05:00', 52500),
+(1005, '2026-10-02 11:45:00', 53400),
+(1006, '2026-10-03 08:40:00', 60700),
+(1007, '2026-10-03 15:10:00', 53000),
+(1008, '2026-10-04 10:25:00', 166100),
+(1009, '2026-10-05 12:15:00', 41000),
+(1010, '2026-10-06 16:30:00', 143000),
+(1011, '2026-10-06 18:20:00', 98900),
+(1012, '2026-10-07 08:35:00', 51800),
+(1013, '2026-10-07 11:10:00', 97200),
+(1014, '2026-10-07 14:45:00', 35600),
+(1015, '2026-10-08 07:50:00', 60600),
+(1016, '2026-10-08 10:25:00', 147500),
+(1017, '2026-10-08 13:40:00', 145200),
+(1018, '2026-10-08 16:15:00', 62000),
+(1019, '2026-10-09 09:30:00', 139800),
+(1020, '2026-10-10 12:05:00', 183700);
+
+-- Produk existing UTS: productId tetap string, tanpa foreign key ke products.
+INSERT INTO transaction_items (transaction_id, productId, name, brand, net, buyPrice, sellPrice, profit, qty, subtotal) VALUES
+(1001, 'P008', 'Teh Lemon Madu Botol', 'The', '350ml', 2700, 3500, 800, 4, 14000),
+(1001, 'P007', 'Air Mineral Botol', 'Desa', '1500ml', 5100, 9900, 4800, 2, 19800),
+(1002, 'P001', 'Beras Premium Sak', 'Merdeka', '5000gr', 74500, 83900, 9400, 1, 83900),
+(1002, 'P002', 'Gula Pasir', '1945', '500gr', 8500, 15000, 6500, 2, 30000),
+(1003, 'P008', 'Teh Lemon Madu Botol', 'The', '350ml', 2700, 3500, 800, 4, 14000),
+(1003, 'P005', 'Sosis Single Original', 'Salsus', '65gr', 7500, 8800, 1300, 1, 8800),
+(1003, 'P006', 'Ice Cream Vanilla Cup', 'Eskim', '700ml', 23500, 35000, 11500, 2, 70000),
+(1004, 'P002', 'Gula Pasir', '1945', '500gr', 8500, 15000, 6500, 2, 30000),
+(1004, 'P004', 'Bumbu Siap Pakai Nasi Goreng', 'Lezat', '45gr', 2300, 4500, 2200, 5, 22500),
+(1005, 'P003', 'Telur Ayam Omega Pack', '178', '10 butir', 28000, 33600, 5600, 1, 33600),
+(1005, 'P007', 'Air Mineral Botol', 'Desa', '1500ml', 5100, 9900, 4800, 2, 19800),
+(1006, 'P008', 'Teh Lemon Madu Botol', 'The', '350ml', 2700, 3500, 800, 5, 17500),
+(1006, 'P007', 'Air Mineral Botol', 'Desa', '1500ml', 5100, 9900, 4800, 3, 29700),
+(1006, 'P004', 'Bumbu Siap Pakai Nasi Goreng', 'Lezat', '45gr', 2300, 4500, 2200, 3, 13500),
+(1007, 'P009', 'Pembersih Lantai Lemon Pouch', 'Spotless', '800ml', 10900, 13100, 2200, 2, 26200),
+(1007, 'P010', 'Amplop Putih Kecil', 'Garuda', '20 lembar', 2500, 4500, 2000, 4, 18000),
+(1007, 'P005', 'Sosis Single Original', 'Salsus', '65gr', 7500, 8800, 1300, 1, 8800),
+(1008, 'P001', 'Beras Premium Sak', 'Merdeka', '5000gr', 74500, 83900, 9400, 1, 83900),
+(1008, 'P003', 'Telur Ayam Omega Pack', '178', '10 butir', 28000, 33600, 5600, 2, 67200),
+(1008, 'P002', 'Gula Pasir', '1945', '500gr', 8500, 15000, 6500, 1, 15000),
+(1009, 'P005', 'Sosis Single Original', 'Salsus', '65gr', 7500, 8800, 1300, 2, 17600),
+(1009, 'P007', 'Air Mineral Botol', 'Desa', '1500ml', 5100, 9900, 4800, 1, 9900),
+(1009, 'P004', 'Bumbu Siap Pakai Nasi Goreng', 'Lezat', '45gr', 2300, 4500, 2200, 3, 13500),
+(1010, 'P006', 'Ice Cream Vanilla Cup', 'Eskim', '700ml', 23500, 35000, 11500, 2, 70000),
+(1010, 'P007', 'Air Mineral Botol', 'Desa', '1500ml', 5100, 9900, 4800, 4, 39600),
+(1010, 'P008', 'Teh Lemon Madu Botol', 'The', '350ml', 2700, 3500, 800, 2, 7000),
+(1010, 'P005', 'Sosis Single Original', 'Salsus', '65gr', 7500, 8800, 1300, 3, 26400),
+(1011, 'P001', 'Beras Premium Sak', 'Merdeka', '5000gr', 74500, 83900, 9400, 1, 83900),
+(1011, 'P002', 'Gula Pasir', '1945', '500gr', 8500, 15000, 6500, 1, 15000),
+(1012, 'P008', 'Teh Lemon Madu Botol', 'The', '350ml', 2700, 3500, 800, 4, 14000),
+(1012, 'P004', 'Bumbu Siap Pakai Nasi Goreng', 'Lezat', '45gr', 2300, 4500, 2200, 4, 18000),
+(1012, 'P007', 'Air Mineral Botol', 'Desa', '1500ml', 5100, 9900, 4800, 2, 19800),
+(1013, 'P003', 'Telur Ayam Omega Pack', '178', '10 butir', 28000, 33600, 5600, 2, 67200),
+(1013, 'P002', 'Gula Pasir', '1945', '500gr', 8500, 15000, 6500, 2, 30000),
+(1014, 'P005', 'Sosis Single Original', 'Salsus', '65gr', 7500, 8800, 1300, 1, 8800),
+(1014, 'P007', 'Air Mineral Botol', 'Desa', '1500ml', 5100, 9900, 4800, 2, 19800),
+(1014, 'P008', 'Teh Lemon Madu Botol', 'The', '350ml', 2700, 3500, 800, 2, 7000),
+(1015, 'P008', 'Teh Lemon Madu Botol', 'The', '350ml', 2700, 3500, 800, 6, 21000),
+(1015, 'P007', 'Air Mineral Botol', 'Desa', '1500ml', 5100, 9900, 4800, 4, 39600),
+(1016, 'P001', 'Beras Premium Sak', 'Merdeka', '5000gr', 74500, 83900, 9400, 1, 83900),
+(1016, 'P003', 'Telur Ayam Omega Pack', '178', '10 butir', 28000, 33600, 5600, 1, 33600),
+(1016, 'P002', 'Gula Pasir', '1945', '500gr', 8500, 15000, 6500, 2, 30000),
+(1017, 'P006', 'Ice Cream Vanilla Cup', 'Eskim', '700ml', 23500, 35000, 11500, 3, 105000),
+(1017, 'P008', 'Teh Lemon Madu Botol', 'The', '350ml', 2700, 3500, 800, 3, 10500),
+(1017, 'P007', 'Air Mineral Botol', 'Desa', '1500ml', 5100, 9900, 4800, 3, 29700),
+(1018, 'P009', 'Pembersih Lantai Lemon Pouch', 'Spotless', '800ml', 10900, 13100, 2200, 2, 26200),
+(1018, 'P010', 'Amplop Putih Kecil', 'Garuda', '20 lembar', 2500, 4500, 2000, 5, 22500),
+(1018, 'P005', 'Sosis Single Original', 'Salsus', '65gr', 7500, 8800, 1300, 1, 8800),
+(1018, 'P004', 'Bumbu Siap Pakai Nasi Goreng', 'Lezat', '45gr', 2300, 4500, 2200, 1, 4500),
+(1019, 'P002', 'Gula Pasir', '1945', '500gr', 8500, 15000, 6500, 2, 30000),
+(1019, 'P004', 'Bumbu Siap Pakai Nasi Goreng', 'Lezat', '45gr', 2300, 4500, 2200, 2, 9000),
+(1019, 'P003', 'Telur Ayam Omega Pack', '178', '10 butir', 28000, 33600, 5600, 3, 100800),
+(1020, 'P001', 'Beras Premium Sak', 'Merdeka', '5000gr', 74500, 83900, 9400, 1, 83900),
+(1020, 'P002', 'Gula Pasir', '1945', '500gr', 8500, 15000, 6500, 1, 15000),
+(1020, 'P003', 'Telur Ayam Omega Pack', '178', '10 butir', 28000, 33600, 5600, 2, 67200),
+(1020, 'P005', 'Sosis Single Original', 'Salsus', '65gr', 7500, 8800, 1300, 2, 17600);
+
+COMMIT;
