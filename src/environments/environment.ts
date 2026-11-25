@@ -2,8 +2,10 @@
 // `ng build` replaces `environment.ts` with `environment.prod.ts`.
 // The list of file replacements can be found in `angular.json`.
 
+// Supaya alamat server tidak ditulis berulang-ulang pada setiap service
 export const environment = {
-  production: false
+  production: false,
+  apiUrl: 'https://ubaya.fun/hybrid/160424205/'
 };
 
 /*
